@@ -43,3 +43,27 @@ pricer = BondPricer(
 print(pricer.dirty_price(settlement_date = date(2024, 1, 1)))
 
 print(f"Testing my new branch")
+
+""" Lets try pricing a simple 5 year bond using our model"""
+trade_date = date(2026, 5, 6)
+settlement_date = date(2026, 5, 8)
+
+
+curve2 = FlatDiscountCurve(
+    valuation_date = trade_date,
+    rate = 0.08
+)
+
+bond1 = FixedRateBond(
+    face_value=100,
+    coupon_rate=0.05,
+    issue_date=settlement_date,
+    maturity_date=date(2031, 5, 8),
+    coupon_frequency=2
+)
+pricer2 = BondPricer(
+    bond = bond1,
+    curve = curve2
+)
+
+print(pricer2.dirty_price(settlement_date=settlement_date))
