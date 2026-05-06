@@ -1,0 +1,43 @@
+from datetime import date
+from fixed_income.instruments.fixed_rate_bond import FixedRateBond
+from fixed_income.curves.flat_discount_curve import FlatDiscountCurve
+from fixed_income.pricing.bond_pricer import BondPricer
+from fixed_income.instruments.cashflow import CashFlow
+
+
+cf1 = CashFlow(date(2027, 1, 1), 2.5)
+cf2 = CashFlow(date(2027, 1, 1), 2.5)
+
+print(cf1)
+print(cf1 == cf2)
+print(cf1.is_after(date(2026, 1, 1)))
+
+
+bond = FixedRateBond(
+    face_value = 100,
+    coupon_rate = 0.05,
+    issue_date = date(2024, 1, 1),
+    maturity_date = date(2029, 1, 1),
+    coupon_frequency = 2
+)
+
+print(bond.coupon_amount())
+print(bond.coupon_dates())
+print(bond.cashflows())
+
+
+curve = FlatDiscountCurve(
+    valuation_date = date(2024, 1, 1),
+    rate = 0.04
+)
+
+print(curve.year_fraction(date(2025, 1, 1)))
+print(curve.discount_factor(date(2025, 1, 1)))
+
+
+pricer = BondPricer(
+    bond = bond,
+    curve = curve
+)
+
+print(pricer.dirty_price(settlement_date = date(2024, 1, 1)))
