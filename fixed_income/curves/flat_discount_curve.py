@@ -1,12 +1,18 @@
 from datetime import date
 
+from fixed_income.conventions import DayCountConvention
+
 class FlatDiscountCurve:
-    def __init__(self, valuation_date: date, rate: float):
+    def __init__(self, valuation_date: date, rate: float, day_count: DayCountConvention):
         self.valuation_date = valuation_date
         self.rate = rate
+        self.day_count = day_count
 
     def year_fraction(self, target_date: date) -> float:
-        return (target_date - self.valuation_date).days / 365
+        return self.day_count.year_fraction(
+            self.valuation_date,
+            target_date
+        )
     
     def discount_factor(self, target_date: date) -> float:
         t = self.year_fraction(target_date)

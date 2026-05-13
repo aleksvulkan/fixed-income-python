@@ -3,6 +3,7 @@ from fixed_income.instruments.fixed_rate_bond import FixedRateBond
 from fixed_income.curves.flat_discount_curve import FlatDiscountCurve
 from fixed_income.pricing.bond_pricer import BondPricer
 from fixed_income.instruments.cashflow import CashFlow
+from fixed_income.conventions.day_count import Actual360, Actual365
 
 
 cf1 = CashFlow(date(2027, 1, 1), 2.5)
@@ -28,7 +29,8 @@ print(bond.cashflows())
 
 curve = FlatDiscountCurve(
     valuation_date = date(2024, 1, 1),
-    rate = 0.04
+    rate = 0.04,
+    day_count = Actual365()
 )
 
 print(curve.year_fraction(date(2025, 1, 1)))
@@ -50,8 +52,9 @@ settlement_date = date(2026, 5, 8)
 
 
 curve2 = FlatDiscountCurve(
-    valuation_date = trade_date,
-    rate = 0.08
+    valuation_date=trade_date,
+    rate=0.03,
+    day_count=Actual365()
 )
 
 bond1 = FixedRateBond(
@@ -61,6 +64,7 @@ bond1 = FixedRateBond(
     maturity_date=date(2031, 5, 8),
     coupon_frequency=2
 )
+
 pricer2 = BondPricer(
     bond = bond1,
     curve = curve2
