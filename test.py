@@ -52,8 +52,8 @@ settlement_date = date(2026, 5, 8)
 
 
 curve2 = FlatDiscountCurve(
-    valuation_date = trade_date,
-    rate = 0.08,
+    valuation_date=trade_date,
+    rate=0.03,
     day_count=Actual365()
 )
 
@@ -64,6 +64,7 @@ bond1 = FixedRateBond(
     maturity_date=date(2031, 5, 8),
     coupon_frequency=2
 )
+
 pricer2 = BondPricer(
     bond = bond1,
     curve = curve2
